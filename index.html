@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi San Valentín?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #020205; /* Fondo negro profundo */
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Cielo estrellado */
+        .sky {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 100%, #1a1a40 0%, #020205 100%);
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        /* Luna Llena con resplandor realzado */
+        .moon {
+            position: absolute;
+            top: 60px;
+            right: 5%;
+            width: 120px;
+            height: 120px;
+            background: #fefcd7;
+            border-radius: 50%;
+            box-shadow: 0 0 80px 20px rgba(254, 252, 215, 0.4), inset -10px -10px 20px rgba(0,0,0,0.1);
+            z-index: 1;
+        }
+
+        /* Pasto iluminado por la luna */
+        .meadow {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 40vh;
+            background: linear-gradient(to top, #05160f 0%, #0a2e1f 100%);
+            box-shadow: inset 0 50px 100px rgba(254, 252, 215, 0.1); /* Brillo lunar en el pasto */
+            z-index: 2;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Flores con visibilidad mejorada */
+        .flower {
+            position: absolute;
+            bottom: 20px;
+            z-index: 4;
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.2));
+        }
+
+        .tulip-svg {
+            width: 24px;
+            height: 45px;
+        }
+
+        /* Pareja: Siluetas iluminadas */
+        .couple {
+            position: absolute;
+            bottom: 12vh;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            display: flex;
+            gap: 40px;
+        }
+
+        .person {
+            width: 100px;
+            height: 25px;
+            background: #0a0a0a;
+            border: 1px solid rgba(255,255,255,0.2); /* Borde sutil para visibilidad */
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 -5px 15px rgba(255,255,255,0.1);
+        }
+
+        .person::after {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 35px;
+            width: 30px;
+            height: 30px;
+            background: #0a0a0a;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            box-shadow: 0 -5px 10px rgba(255,255,255,0.1);
+        }
+
+        /* Texto y botones */
+        .content {
+            position: absolute;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+            width: 90%;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #f3f3f3;
+            font-size: 3.5rem;
+            text-shadow: 0 0 15px rgba(167, 139, 250, 0.6);
+            margin-bottom: 15px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #7b2cbf, #ff4d6d);
+            color: white;
+            padding: 14px 35px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 5px 20px rgba(123, 44, 191, 0.4);
+        }
+
+        .btn-no {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ddd;
+            padding: 14px 35px;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .heart {
+            position: fixed;
+            color: #a78bfa;
+            pointer-events: none;
+            z-index: 100;
+            animation: float-up 4s forwards ease-out;
+        }
+
+        @keyframes float-up {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg) scale(0.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sky"></div>
+    <div class="moon"></div>
+    <div id="stars-container"></div>
+
+    <div class="content">
+        <h1>¿Quieres volver a ser mi San Valentín este año bts? </h1>
+        
+        <div class="flex justify-center gap-6 mt-10">
+            <button class="btn-yes hover:scale-110" onclick="celebrate()">¡Sí, acepto!</button>
+            <button id="no-btn" class="btn-no" onmouseover="moveNo()">No</button>
+        </div>
+    </div>
+
+    <!-- Pareja acostada en el pasto -->
+    <div class="couple">
+        <div class="person" style="transform: rotate(-3deg);"></div>
+        <div class="person" style="transform: rotate(3deg);"></div>
+    </div>
+
+    <div class="meadow" id="meadow"></div>
+
+    <script>
+        // Generar Estrellas
+        const starsContainer = document.getElementById('stars-container');
+        for (let i = 0; i < 200; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = (Math.random() * 2 + 1) + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 80 + '%';
+            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+            starsContainer.appendChild(star);
+        }
+
+        // Generar Flores con colores vivos
+        const meadow = document.getElementById('meadow');
+        const colors = ['#ff4d6d', '#ff758f', '#c9184a', '#a78bfa', '#9d4edd', '#ff9100'];
+        
+        for (let i = 0; i < 80; i++) {
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            flower.innerHTML = `
+                <svg class="tulip-svg" viewBox="0 0 20 40">
+                    <path d="M10 40 L10 25" stroke="#1b4332" stroke-width="2"/>
+                    <path d="M10 22 C15 22 20 17 20 12 C20 7 15 2 10 2 C5 2 0 7 0 12 C0 17 5 22 10 22 Z" fill="${color}" />
+                </svg>
+            `;
+            flower.style.left = Math.random() * 100 + '%';
+            flower.style.bottom = (Math.random() * 80 + 20) + 'px';
+            flower.style.transform = `scale(${Math.random() * 0.4 + 0.6}) rotate(${(Math.random() - 0.5) * 15}deg)`;
+            meadow.appendChild(flower);
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('no-btn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.position = 'absolute';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            const container = document.querySelector('.content');
+            container.innerHTML = `
+                <p class="text-white text-2xl mt-4">Ahora ya no necesito de una galaxia
+                <br>porque encuentro un universo 
+                <br> entero en ti >.<</p>
+            `;
+
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '💜';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.bottom = '-5vh';
+                heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 4000);
+            }, 150);
+        }
+    </script>
+</body>
+</html>
